@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#bfe3ff">
+  <meta name="color-scheme" content="light">
+  <title>16 Months of Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Desktop wallpaper -->
+  <div id="bg" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="blob b4"></div>
+    <div class="sheen"></div>
+    <div id="floaters"></div>
+  </div>
+
+  <!-- macOS-style menu bar -->
+  <header class="menubar">
+    <span class="mb-logo" aria-hidden="true">&#9829;</span>
+    <strong class="mb-app">16 Months</strong>
+    <span class="mb-item" aria-hidden="true">Story</span>
+    <span class="mb-item" aria-hidden="true">Chapters</span>
+    <span class="mb-item" aria-hidden="true">Window</span>
+    <span class="mb-item" aria-hidden="true">Help</span>
+    <span id="mbMood" class="mb-mood" aria-hidden="true"></span>
+    <span class="mb-spacer"></span>
+    <span id="devBadge" class="dev-badge" hidden>DEV</span>
+    <span class="mb-deco mb-wifi" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="17" height="17"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M2.5 9a14 14 0 0 1 19 0M6 12.8a9 9 0 0 1 12 0M9.4 16.4a4.2 4.2 0 0 1 5.2 0"/><circle cx="12" cy="19.6" r="1.4" fill="currentColor"/></svg>
+    </span>
+    <span class="mb-deco" aria-hidden="true">
+      <svg viewBox="0 0 28 24" width="22" height="18"><rect x="1.5" y="6" width="21" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".7"/><rect x="3.5" y="8" width="14" height="8" rx="2" fill="currentColor" class="batt"/><rect x="24" y="10" width="2" height="4" rx="1" fill="currentColor" opacity=".7"/></svg>
+    </span>
+    <button id="btnMute" class="icon-btn" type="button" aria-label="Toggle sound" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path fill="currentColor" d="M3 10v4h4l5 4V6L7 10H3z"/>
+        <path class="waves" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/>
+        <path class="slash" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M4 4l16 16"/>
+      </svg>
+    </button>
+    <button id="btnSettings" class="icon-btn" type="button" aria-label="Open settings">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h9M19 7h1M4 12h3M13 12h7M4 17h11M19 17h1"/>
+          <circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/>
+        </g>
+      </svg>
+    </button>
+    <span id="mbClock" class="mb-clock">Fri 9:41 AM</span>
+  </header>
+
+  <div id="errorBox" class="error-box" role="alert" hidden></div>
+
+  <main id="app">
+
+    <!-- 1. MAIN TITLE -->
+    <section id="screen-start" class="screen" aria-labelledby="startTitle">
+      <div class="win hero" data-title="Welcome">
+        <div class="scene scene-hero" data-scene></div>
+        <p id="startEyebrow" class="eyebrow">HILARY <span class="heart">&#9829;</span> LINO</p>
+        <h1 id="startTitle" class="title" tabindex="-1">16 Months<br>of Us</h1>
+        <p id="startSub" class="sub">Sixteen chapters, one for every month. A little love story, just for you.</p>
+        <div class="actions">
+          <div class="pulse-wrap"><button id="btnStart" class="btn btn-big" type="button" data-focus>Open our story</button></div>
+        </div>
+        <p class="hint">Best with sound on and a little time for us</p>
+      </div>
+    </section>
+
+    <!-- 2. LOG IN -->
+    <section id="screen-login" class="screen" aria-labelledby="loginTitle">
+      <div class="win login-card" data-title="Login">
+        <div class="avatar"><img src="assets/hilary.png" alt=""></div>
+        <p class="eyebrow">JUST FOR YOU</p>
+        <h2 id="loginTitle" class="h2" tabindex="-1">Hi, love</h2>
+        <form id="loginForm" autocomplete="off" novalidate>
+          <label class="field">
+            <span>Username</span>
+            <input id="loginUser" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="type your name" data-focus>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <div class="pw">
+              <input id="loginPass" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="type any password">
+              <button id="btnShowPass" class="icon-btn small" type="button" aria-label="Show password" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              </button>
+            </div>
+          </label>
+          <p id="loginMsg" class="login-msg" role="alert" aria-live="polite"></p>
+          <p id="loginHint" class="login-hint"></p>
+          <button id="btnLogin" class="btn btn-big" type="submit">Come in</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. INTRODUCTIONS -->
+    <section id="screen-intro" class="screen" aria-label="Introductions">
+      <div id="introStage" class="win intro-card" data-title="Introductions" aria-live="polite"></div>
+      <div id="introDots" class="dots" aria-hidden="true"></div>
+      <div class="actions">
+        <button id="btnIntroSkip" class="btn ghost small" type="button">Skip</button>
+        <button id="btnIntroNext" class="btn" type="button" data-focus>Next</button>
+      </div>
+    </section>
+
+    <!-- CHAPTER LIST -->
+    <section id="screen-map" class="screen" aria-labelledby="mapTitle">
+      <div class="win map-win" data-title="Chapters">
+        <header class="map-head">
+          <div>
+            <p class="eyebrow">CHAPTERS</p>
+            <h2 id="mapTitle" class="h2" tabindex="-1" data-focus>Our Story</h2>
+          </div>
+          <div class="map-stats"><strong id="mapCleared">0 / 16</strong><small>chapters read</small></div>
+        </header>
+        <div id="mapWrap" class="map-wrap">
+          <svg id="mapSvg" class="map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path id="mapBase" class="path-base" d=""/>
+            <path id="mapDone" class="path-done" d=""/>
+          </svg>
+          <div id="mapNodes"></div>
+        </div>
+        <div class="map-foot">
+          <button id="btnMapPlay" class="btn" type="button">Continue the story</button>
+          <button id="btnFinale" class="btn ghost" type="button" hidden>Read the letter &#9829;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CHAPTERS (the story) -->
+    <section id="screen-chapter" class="screen" aria-label="Chapter">
+      <div id="chapterWin" class="win chapter-win" data-title="Chapter">
+        <div class="hud">
+          <button id="btnBack" class="btn ghost small" type="button">&lsaquo; Chapters</button>
+          <div class="hud-mid">
+            <span id="hudChapter" class="hud-chapter">CHAPTER 01 / 16</span>
+            <div class="bar"><i id="hudBar"></i></div>
+          </div>
+          <div id="hudDate" class="hud-date"></div>
+        </div>
+
+        <div class="scene scene-chapter" data-scene></div>
+
+        <div class="stage">
+          <!-- chapter title card -->
+          <div id="introCard" class="panel intro enter" hidden>
+            <div id="introNum" class="big-num" aria-hidden="true">01</div>
+            <p id="introTag" class="eyebrow">CHAPTER 01</p>
+            <h2 id="introTitle" class="h2">Title</h2>
+            <p id="introMood" class="mood-chip"></p>
+            <p id="introDate" class="date"></p>
+            <div id="introFig" class="fig" hidden></div>
+            <button id="btnChapterStart" class="btn" type="button">Begin chapter</button>
+          </div>
+
+          <!-- the story page -->
+          <div id="pageCard" class="panel page enter" hidden>
+            <p id="pageTitle" class="page-title"></p>
+            <div id="pageLines" class="page-lines" aria-live="polite"></div>
+            <p id="skipHint" class="skip-hint">tap the text to skip the typing</p>
+            <div id="nextRow" class="next-row" hidden>
+              <button id="btnNext" class="btn" type="button">Continue</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- END OF A CHAPTER -->
+    <section id="screen-done" class="screen" aria-labelledby="doneTitle">
+      <div class="win result-card" data-title="Chapter complete">
+        <p id="doneEyebrow" class="eyebrow">CHAPTER 01 OF 16</p>
+        <h2 id="doneTitle" class="h2" tabindex="-1" data-focus>Title</h2>
+        <div class="big-heart" aria-hidden="true"><span>&#9829;</span></div>
+        <p id="doneMsg" class="res-msg"></p>
+        <div class="actions">
+          <button id="btnDoneNext" class="btn" type="button" data-focus>Next chapter</button>
+          <button id="btnDoneReplay" class="btn ghost small" type="button">Read again</button>
+          <button id="btnDoneMap" class="btn ghost small" type="button">Chapters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. THE END -->
+    <section id="screen-finale" class="screen" aria-labelledby="finTitle">
+      <div class="win finale-card" data-title="The End">
+        <div class="scene scene-sm" data-scene></div>
+        <p class="eyebrow">THE END, FOR NOW &#9829;</p>
+        <h2 id="finTitle" class="h2" tabindex="-1" data-focus>Happy monthsary, Hilary</h2>
+        <div class="fin-num"><span id="finNum">0</span></div>
+        <p class="fin-label">months of us</p>
+        <p id="finMsg" class="res-msg"></p>
+        <div id="finHearts" class="hearts-row" aria-hidden="true"></div>
+        <div class="letter">
+          <h3 class="h3">A letter for you</h3>
+          <div id="finLetter"></div>
+          <p id="finSign" class="sign"></p>
+        </div>
+        <div class="actions">
+          <button id="btnPlayAgain" class="btn" type="button">Chapters</button>
+          <button id="btnReset" class="btn ghost small" type="button">Start over</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- macOS-style dock -->
+  <nav id="dock" class="dock" aria-label="Dock">
+    <button id="btnDockHome" class="dock-item" type="button" style="--n:0" data-tip="Home" aria-label="Home">
+      <span class="di di-home"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M12 21s-7.2-4.7-9.4-9.2A5.4 5.4 0 0 1 12 6.4a5.4 5.4 0 0 1 9.4 5.4C19.2 16.3 12 21 12 21z"/></svg></span>
+    </button>
+    <button id="btnDockMap" class="dock-item" type="button" style="--n:1" data-tip="Chapters" aria-label="Chapters">
+      <span class="di di-map"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg></span>
+    </button>
+    <button id="btnDockMusic" class="dock-item" type="button" style="--n:2" data-tip="Music" aria-label="Toggle music" aria-pressed="false">
+      <span class="di di-music"><span class="eq"><i></i><i></i><i></i><i></i></span></span>
+    </button>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <button id="btnDockSettings" class="dock-item" type="button" style="--n:3" data-tip="Settings" aria-label="Settings">
+      <span class="di di-set"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 12h3M13 12h7M4 17h11M19 17h1"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></g></svg></span>
+    </button>
+  </nav>
+
+  <!-- Settings popover -->
+  <div id="drawerBackdrop" class="backdrop" hidden></div>
+  <aside id="drawer" class="drawer" aria-hidden="true" aria-label="Settings">
+    <h3 class="h3">Settings</h3>
+    <label class="row"><span>Sound effects</span><input type="checkbox" id="setSound" checked></label>
+    <label class="row col"><span>Volume</span><input type="range" id="setVolume" min="0" max="100" value="70"></label>
+    <label class="row" id="rowMusic"><span>Music</span><input type="checkbox" id="setMusic" checked></label>
+    <label class="row"><span>Reduce motion</span><input type="checkbox" id="setMotion"></label>
+    <div class="drawer-btns">
+      <button id="btnDrawerMap" class="btn ghost small" type="button">Chapters</button>
+      <button id="btnLogout" class="btn ghost small" type="button">Log out</button>
+      <button id="btnResetAll" class="btn ghost small" type="button">Start over</button>
+      <button id="btnCloseDrawer" class="btn small" type="button">Close</button>
+    </div>
+  </aside>
+
+  <div id="wipe" aria-hidden="true"><span>&#9829;</span></div>
+
+  <!-- rewind effect (restart) -->
+  <div id="rewind" aria-hidden="true" hidden>
+    <div id="rwHearts" class="rw-hearts"></div>
+    <div class="rw-ring"></div>
+    <div class="rw-box">
+      <p id="rwCap" class="rw-cap">Rewinding our story</p>
+      <div id="rwNum" class="rw-num">16</div>
+      <div class="rw-bar"><i id="rwBar"></i></div>
+    </div>
+    <div id="rwFlash" class="rw-flash"></div>
+  </div>
+  <div id="fx" aria-hidden="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
